@@ -1,0 +1,19 @@
+{
+  "publicSpec": {
+    "version": "ahy-common-v1",
+    "source": "ahy-workspace/docs/templates/AGENTS.template.md",
+    "markers": ["ahy-common-v1", "studio-pr-v1", "ahy-plan-v1"],
+    "sha256": "66c858d3314c100f57a25cb0cef1e797c677731b21d06f654813e034420946e4",
+    "syncedAt": "2026-12-18"
+  },
+  "github": {
+    "source": "ahy-workspace/.github",
+    "pullRequestTemplateSha256": "e1941c9a7903220abb1603b271419346a6ef1fc4be6015443a4f382279d9534d",
+    "prCheckWorkflowSha256": "99dcec4d9b694cced969b6606f8bffcc3b058452dc1029fc9e157e6325b2a793"
+  },
+  "skill": {
+    "name": "files",
+    "path": ".agents/skills/files/SKILL.md",
+    "version": "1.0.0"
+  }
+}
