@@ -1,0 +1,24 @@
+name: PR checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+permissions:
+  contents: read
+jobs:
+  pr-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check base and whitespace
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git merge-base --is-ancestor "$BASE" "$HEAD_SHA"
+          git diff --check "$BASE" "$HEAD_SHA"
+          test -z "$(git rev-list --merges "$BASE..$HEAD_SHA")"
