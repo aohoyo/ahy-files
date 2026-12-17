@@ -34,16 +34,37 @@ describe("公共规范段与基线一致", () => {
     expect(sha256(common)).toBe(baseline.publicSpec.sha256);
   });
 
-  it("三个公共标记块完整存在且位于公共段内", () => {
-    for (const [start, end] of [
-      ["<!-- studio-pr-v1 -->", "<!-- /studio-pr-v1 -->"],
-      ["<!-- ahy-plan-v1:start -->", "<!-- ahy-plan-v1:end -->"],
+  it("三个公共标记块完整存在且位于公共段内，公共段位于差异段之前", () => {
+    for (const [start, end, label] of [
+      ["<!-- ahy-common-v1:start -->", "<!-- ahy-common-v1:end -->", "公共规范段"],
+      ["<!-- studio-pr-v1 -->", "<!-- /studio-pr-v1 -->", "studio-pr-v1"],
+      ["<!-- ahy-plan-v1:start -->", "<!-- ahy-plan-v1:end -->", "ahy-plan-v1"],
     ]) {
-      expect(common.split(start).length - 1, `${start} 应出现 1 次`).toBe(1);
-      expect(common.split(end).length - 1, `${end} 应出现 1 次`).toBe(1);
+      expect(agents.split(start).length - 1, `${label} ${start} 应出现 1 次`).toBe(1);
+      expect(agents.split(end).length - 1, `${label} ${end} 应出现 1 次`).toBe(1);
+      if (label !== "公共规范段") {
+        expect(common, `${label} 应位于公共规范段内`).toContain(start);
+        expect(common, `${label} 应位于公共规范段内`).toContain(end);
+      }
     }
-    expect(local).not.toContain("<!-- studio-pr-v1 -->");
-    expect(local).not.toContain("<!-- ahy-plan-v1:start -->");
+    for (const marker of [
+      "<!-- studio-pr-v1 -->",
+      "<!-- /studio-pr-v1 -->",
+      "<!-- ahy-plan-v1:start -->",
+      "<!-- ahy-plan-v1:end -->",
+    ]) {
+      expect(local).not.toContain(marker);
+    }
+    const positions = [
+      "<!-- ahy-common-v1:start -->",
+      "<!-- ahy-common-v1:end -->",
+      "<!-- ahy-local:start -->",
+      "<!-- ahy-local:end -->",
+    ].map((marker) => agents.indexOf(marker));
+    expect(positions.every((pos) => pos >= 0), "四个主标记均应存在").toBe(true);
+    for (let i = 1; i < positions.length; i++) {
+      expect(positions[i], "主标记顺序应为 commonStart < commonEnd < localStart < localEnd").toBeGreaterThan(positions[i - 1]);
+    }
     expect(local.trim().length).toBeGreaterThan(0);
   });
 

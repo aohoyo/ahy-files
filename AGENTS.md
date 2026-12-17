@@ -95,6 +95,11 @@ git rev-list --merges origin/main..HEAD
 | 领域红线 | 三条隔离规矩由 `test/isolation.test.js` 守门：① 不直接调任何后端接口，只认 `api.js` 适配器；② Element Plus 组件全部显式引入，且只从 `element-plus/es` 引、组件与样式成对引入；③ 不用全局状态单例（无 pinia/vuex，不往 window 挂状态）。Fluent 图标由 `scripts/gen-icons.mjs` 生成，禁手改 `fluent.js`，`test/icons.test.js` 守门；取色只用 Element Plus CSS 变量（`--el-*`，文件类型图标颜色除外），写原生 CSS 不用 sass；样式类名一律 `fm-` 前缀；组件私有样式写各自 `<style scoped>`，`styles.css` 只放跨组件共用基类与传送出组件树的样式；不覆盖 Element 内部类名（唯一例外 `.fm-toast .el-message__icon`）；注释中文、导出函数和组件有说明、全仓禁 emoji。 |
 | 验证与交付 | `npm test` 全绿（vitest：api / format / icons / isolation / naming / navigation / path / permissions / render / selection / sort / uploads / policy）；`npm run build` 构建演示页；改了组件再看一眼演示页（`npm run dev`，端口 5183）；改图标表后跑 `npm run icons` 并让 `test/icons.test.js` 通过；`npm test` 会运行 `test/policy.test.js` 校验公共规范基线、技能版本与 PR/CI 范本一致性；行为改动同提交同步 README、中文 CHANGELOG 未发布区与 `.agents/skills/files/`；计划与审查材料放 `docs/plans`、`docs/reviews`；交付附测试证据、未验证项、风险、回退与三步复核。 |
 
+### 平台通用规则（自包含保留）
+
+- **术语**：统一使用「模块 / Module」，禁用「插件 / plugin」；历史决策与既有配置键名不改史。
+- **Git 与版本**：Conventional Commits、一条一提交；发布使用 `git tag vX.Y.Z`（semver）；能力接口 breaking 变更升 major。文档按 README=现状（随变更同步）、中文 CHANGELOG=`[未发布]` → 发版落版本维护。
+
 ### 仓库定位
 
 ahy 框架的前端模板仓：Vue 3 组件与页面，发 `.vue` 源码不预编译，由使用方的打包器编译。第一个模板是文件管理（`src/file-manager/`），界面仿 Windows 资源管理器。
