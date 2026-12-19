@@ -85,7 +85,7 @@ git rev-list --merges origin/main..HEAD
 | 项目 | 内容 |
 |---|---|
 | 职责与非职责 | ahy 框架的前端模板仓：Vue 3 组件与页面，当前第一个模板是文件管理（`src/file-manager/`）。发 `.vue` / `.js` 源码不预编译，由使用方打包器编译。不提供后端接口、不内置登录态与请求栈（适配器由宿主提供或使用配套的 `createStorageApi`）。 |
-| 实现入口 | Node `>=20.19.0`；包名 `@aohoyo/ahy-files`（当前 0.1.10）；出口 `src/index.js` → `src/file-manager/index.js`；`src/file-manager/` 含组件、`api.js` 适配器、纯逻辑、composables、图标；`dev/` 演示页（假数据 `fakeApi.js`）；`scripts/gen-icons.mjs` 图标生成；`test/` vitest；模块说明书 `.agents/skills/files/SKILL.md` |
+| 实现入口 | Node `>=20.19.0`；包名 `@aohoyo/ahy-files`（当前 0.1.12）；出口 `src/index.js` → `src/file-manager/index.js`；`src/file-manager/` 含组件、`api.js` 适配器、纯逻辑、composables、图标；`dev/` 演示页（假数据 `fakeApi.js`）；`scripts/gen-icons.mjs` 图标生成；`test/` vitest；模块说明书 `.agents/skills/files/SKILL.md` |
 | 提供能力 | 无 Go 能力。包导出 `FileManager`、`createRequest`、`createStorageApi`，以及路径/命名/排序/格式化工具函数（`baseName`、`crumbs`、`encodeKey`、`extOf`、`isUnder`、`isWritable`、`parentDir`、`splitName`、`toDir`、`checkName`、`copyName`、`nextNumbered`、`uniqueName`、`SORTS`、`matchQuery`、`sortEntries`、`typeOf`、`fmtSize`、`fmtTime`、`sumSize`）；`package.json` 导出 `.`、`./file-manager`、`./package.json`，`files` 仅含 `src` |
 | 必需与可选依赖 | peerDependencies：`vue ^3.5.0`、`element-plus >=2.13.0` 由使用方安装；devDependencies 仅供本仓开发/测试/构建演示页；不强制宿主安装 Go 或后台框架。配套后端接口在 `ahy-storage`（`/v1/storage/admin/*` 与 `/v1/storage/ticket`），但组件只认适配器，可完全替换。 |
 | 配置 | 无独立配置文件；组件入参 `api`（必填）、`can(action)`（权限回调）、`accept`、`maxSize`；`writableRoots` 仅兼容保留，不再参与判断。上传限制优先用入参，其次后端随 `list` 返回的 `limits`（后端 `max_size` 映射为 `maxSize`）。 |

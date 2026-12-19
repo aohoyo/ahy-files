@@ -1,5 +1,11 @@
 # 更新日志
 
+## [v0.1.12] - 2026-12-20
+
+### 变更
+
+- 同步 `AGENTS.md` 公共段 `ahy-common-v2`（新增框架模块配置模板单一真源规则）、`test/policy.test.js` 与 `.agents/policy-baseline.json`；不改变运行时行为与公开 API。
+
 ## [v0.1.11] - 2026-12-18
 
 ### 变更
