@@ -1,10 +1,10 @@
 {
   "publicSpec": {
-    "version": "ahy-common-v1",
+    "version": "ahy-common-v2",
     "source": "ahy-workspace/docs/templates/AGENTS.template.md",
-    "markers": ["ahy-common-v1", "studio-pr-v1", "ahy-plan-v1"],
-    "sha256": "66c858d3314c100f57a25cb0cef1e797c677731b21d06f654813e034420946e4",
-    "syncedAt": "2026-12-18"
+    "markers": ["ahy-common-v2", "studio-pr-v1", "ahy-plan-v1"],
+    "sha256": "90e9c700be80c9b11544dfb3fc9a9d44e644ca9171621f05b4e506b07a62f845",
+    "syncedAt": "2026-12-20"
   },
   "github": {
     "source": "ahy-workspace/.github",
