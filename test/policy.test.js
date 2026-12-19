@@ -27,7 +27,7 @@ function extractBlock(text, startMarker, endMarker, label) {
 
 describe("公共规范段与基线一致", () => {
   const agents = read("AGENTS.md");
-  const common = extractBlock(agents, "<!-- ahy-common-v1:start -->", "<!-- ahy-common-v1:end -->", "公共规范段");
+  const common = extractBlock(agents, "<!-- ahy-common-v2:start -->", "<!-- ahy-common-v2:end -->", "公共规范段");
   const local = extractBlock(agents, "<!-- ahy-local:start -->", "<!-- ahy-local:end -->", "仓库差异段");
 
   it("AGENTS.md 公共段哈希与 .agents/policy-baseline.json 一致", () => {
@@ -36,7 +36,7 @@ describe("公共规范段与基线一致", () => {
 
   it("三个公共标记块完整存在且位于公共段内，公共段位于差异段之前", () => {
     for (const [start, end, label] of [
-      ["<!-- ahy-common-v1:start -->", "<!-- ahy-common-v1:end -->", "公共规范段"],
+      ["<!-- ahy-common-v2:start -->", "<!-- ahy-common-v2:end -->", "公共规范段"],
       ["<!-- studio-pr-v1 -->", "<!-- /studio-pr-v1 -->", "studio-pr-v1"],
       ["<!-- ahy-plan-v1:start -->", "<!-- ahy-plan-v1:end -->", "ahy-plan-v1"],
     ]) {
@@ -56,8 +56,8 @@ describe("公共规范段与基线一致", () => {
       expect(local).not.toContain(marker);
     }
     const positions = [
-      "<!-- ahy-common-v1:start -->",
-      "<!-- ahy-common-v1:end -->",
+      "<!-- ahy-common-v2:start -->",
+      "<!-- ahy-common-v2:end -->",
       "<!-- ahy-local:start -->",
       "<!-- ahy-local:end -->",
     ].map((marker) => agents.indexOf(marker));
@@ -72,7 +72,7 @@ describe("公共规范段与基线一致", () => {
     const tplPath = process.env.AHY_AGENTS_TEMPLATE;
     if (!tplPath) return;
     const tpl = readFileSync(tplPath, "utf8").replace(/^\uFEFF/, "");
-    const tplCommon = extractBlock(tpl, "<!-- ahy-common-v1:start -->", "<!-- ahy-common-v1:end -->", "范本公共规范段");
+    const tplCommon = extractBlock(tpl, "<!-- ahy-common-v2:start -->", "<!-- ahy-common-v2:end -->", "范本公共规范段");
     expect(sha256(normalizeLf(tplCommon))).toBe(baseline.publicSpec.sha256);
   });
 });
